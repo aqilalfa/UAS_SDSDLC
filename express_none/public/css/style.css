@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100&family=Montserrat:wght@100;300&display=swap');
+
+/* Main Typography */
+html, h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, h4 {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Home background */
+.home {
+    background-image: url("/images/bg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 9.5em;
+}
+
+/* Book cards */
+.book {
+    width: 18rem;
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 25px !important;
+}
+
+.book .card-title {
+    font-family: inherit !important;
+}
+
+/* Profile photo */
+#photo {
+    margin: 0 auto;
+    display: block;
+}
+
+/* Page wrapper styles */
+.pwrapper {
+    margin-top: 5em;
+}
+
+.pwrapper div {
+    box-shadow: 0px 0px 0px #666;
+}
+
+.mwrapper {
+    padding: 0 !important;
+}
+
+.bwrapper.card {
+    border: 0 !important;
+}
+
+.profile.container {
+    max-width: 1181px !important;
+}
+
+/* Book description truncation */
+.bookdesc {
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+}
+
+/* Welcome section */
+.welcome {
+    margin: 0 auto;
+}
+
+.welcome h1 {
+    font-size: 3.5em;
+}
+
+.welcome h4 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Navigation */
+.navbar {
+    background-color: transparent !important;
+    padding: 20px 0;
+}
+
+.navbar .nav-link {
+    color: #333 !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #007bff !important;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Button styling */
+.btn {
+    border-radius: 5px;
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Alert styling */
+.alert {
+    border-radius: 5px;
+    border: none;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.alert-info {
+    background-color: #cce7ff;
+    color: #004085;
+    border-left: 4px solid #007bff;
+}
+
+/* Card styling */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+/* Table styling */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #495057;
+    background-color: #f8f9fa;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Badge styling */
+.badge {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Container adjustments */
+.container {
+    max-width: 1200px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .welcome h1 {
+        font-size: 2.5em;
+    }
+    
+    .book {
+        width: 100%;
+        margin-right: 0;
+    }
+    
+    .navbar .nav-link {
+        margin: 5px 0;
+    }
+}
+
+/* Full height utility */
+.h-75 {
+    height: 75vh !important;
+}
+
+/* Center content */
+.d-flex.h-75 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sign-in/Sign-up specific styling */
+.signin-container, .signup-container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.home .signin-container,
+.home .signup-container {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+/* Admin panel specific styling */
+.admin-navbar {
+    background-color: #343a40 !important;
+}
+
+.admin-navbar .navbar-brand {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.admin-card {
+    margin-bottom: 30px;
+}
+
+.admin-card .card-body {
+    text-align: center;
+    padding: 30px;
+}
+
+.admin-card .btn {
+    margin-top: 15px;
+}

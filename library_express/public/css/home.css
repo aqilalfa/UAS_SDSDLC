@@ -1,0 +1,100 @@
+/* Welcome section specific styles */
+.welcome {
+    text-align: center;
+    padding: 80px 0;
+    margin: 0 auto;
+    color: #333;
+}
+
+.welcome h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5em;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.welcome h4 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 300;
+    color: #5a6c7d;
+    line-height: 1.6;
+}
+
+.welcome .btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.welcome .btn-primary {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
+
+.welcome .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+    background: linear-gradient(45deg, #0056b3, #004494);
+}
+
+.welcome .btn-outline-primary {
+    border: 2px solid #007bff;
+    color: #007bff;
+    background: transparent;
+}
+
+.welcome .btn-outline-primary:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
+
+/* Home page background overlay */
+.home .welcome {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    margin: 50px auto;
+    max-width: 800px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px);
+}
+
+/* Responsive adjustments for welcome section */
+@media (max-width: 768px) {
+    .welcome {
+        padding: 50px 20px;
+    }
+    
+    .welcome h1 {
+        font-size: 2.5em;
+    }
+    
+    .welcome h4 {
+        font-size: 1.1em;
+        margin-bottom: 25px;
+    }
+    
+    .welcome .btn {
+        display: block;
+        margin: 10px auto;
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome h1 {
+        font-size: 2em;
+    }
+    
+    .welcome {
+        padding: 30px 15px;
+    }
+}

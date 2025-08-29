@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Library Management</title>
+    
+    <!-- Bootstrap 4.0.0 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffa726 0%, #ff9800 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="/admin/dashboard">
+                <i class="fas fa-book-reader mr-2"></i>
+                Library Admin
+            </a>
+            
+            <div class="navbar-nav ml-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                        <i class="fas fa-user-circle mr-1"></i>
+                        <%= admin.username %>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/admin/dashboard">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a class="dropdown-item" href="/admin/books">
+                            <i class="fas fa-book mr-2"></i>Manage Books
+                        </a>
+                        <a class="dropdown-item" href="/admin/users/view">
+                            <i class="fas fa-users mr-2"></i>Manage Users
+                        </a>
+                        <a class="dropdown-item" href="/admin/settings">
+                            <i class="fas fa-cog mr-2"></i>Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <form action="/admin/signout" method="POST" style="display: inline;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-cog mr-2"></i>
+                            System Settings
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert area for messages -->
+                        <div id="alertArea"></div>
+                        
+                        <!-- System Statistics -->
+                        <h5 class="mb-3">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            System Statistics
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="stats-card">
+                                    <div class="stats-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3><%= stats.users %></h3>
+                                    <p class="mb-0">Total Users</p>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="stats-card">
+                                    <div class="stats-icon">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <h3><%= stats.books %></h3>
+                                    <p class="mb-0">Total Books</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stats-card">
+                                    <div class="stats-icon">
+                                        <i class="fas fa-hand-holding"></i>
+                                    </div>
+                                    <h3><%= stats.activeBorrows %></h3>
+                                    <p class="mb-0">Active Borrows</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stats-card">
+                                    <div class="stats-icon">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                    <h3><%= stats.totalBorrows %></h3>
+                                    <p class="mb-0">Total Borrows</p>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="stats-card">
+                                    <div class="stats-icon">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <h3><%= stats.admins %></h3>
+                                    <p class="mb-0">Admins</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <!-- System Actions -->
+                        <h5 class="mb-3">
+                            <i class="fas fa-tools mr-2"></i>
+                            System Actions
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title">
+                                            <i class="fas fa-broom mr-2"></i>
+                                            Clear Borrow History
+                                        </h6>
+                                        <p class="card-text text-muted">
+                                            Remove all borrow records from the system. Books will remain intact.
+                                        </p>
+                                        <button class="btn btn-warning" onclick="clearBorrowHistory()">
+                                            <i class="fas fa-trash-alt mr-2"></i>
+                                            Clear History
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title">
+                                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                                            System Reset
+                                        </h6>
+                                        <p class="card-text text-muted">
+                                            <strong>Danger:</strong> This will clear all borrow records permanently.
+                                        </p>
+                                        <button class="btn btn-danger" onclick="resetSystem()">
+                                            <i class="fas fa-nuclear mr-2"></i>
+                                            Reset System
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="/admin/dashboard" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    
+    <script>
+        function clearBorrowHistory() {
+            if (confirm('Are you sure you want to clear all borrow history?\n\nThis action cannot be undone!')) {
+                resetSystem();
+            }
+        }
+        
+        function resetSystem() {
+            const confirmation = prompt(
+                'This is a dangerous operation that will clear all borrow records!\n\n' +
+                'Type "CONFIRM_RESET_SYSTEM" to proceed:'
+            );
+            
+            if (confirmation === 'CONFIRM_RESET_SYSTEM') {
+                showAlert('info', 'Processing system reset...');
+                
+                fetch('/admin/settings/reset-system', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': '<%= csrfToken %>'
+                    },
+                    body: JSON.stringify({
+                        confirmReset: 'CONFIRM_RESET_SYSTEM'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showAlert('success', data.message);
+                        // Reload page to refresh statistics
+                        setTimeout(() => {
+                            location.reload();
+                        }, 2000);
+                    } else {
+                        showAlert('danger', data.error || 'Failed to reset system');
+                    }
+                })
+                .catch(error => {
+                    showAlert('danger', 'Network error: Unable to reset system');
+                });
+            } else if (confirmation !== null) {
+                showAlert('warning', 'System reset cancelled - confirmation text did not match');
+            }
+        }
+        
+        function showAlert(type, message) {
+            const alertArea = document.getElementById('alertArea');
+            alertArea.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            `;
+            
+            // Auto dismiss after 5 seconds (except for info messages)
+            if (type !== 'info') {
+                setTimeout(() => {
+                    const alert = alertArea.querySelector('.alert');
+                    if (alert) {
+                        $(alert).alert('close');
+                    }
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>

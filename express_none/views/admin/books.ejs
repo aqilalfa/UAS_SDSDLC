@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Library Management</title>
+    
+    <!-- Bootstrap 4.0.0 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="/admin/dashboard">
+                <i class="fas fa-book-reader mr-2"></i>
+                Library Admin
+            </a>
+            
+            <div class="navbar-nav ml-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                        <i class="fas fa-user-circle mr-1"></i>
+                        <%= admin.username %>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/admin/dashboard">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a class="dropdown-item" href="/admin/books">
+                            <i class="fas fa-book mr-2"></i>Manage Books
+                        </a>
+                        <a class="dropdown-item" href="/admin/users/view">
+                            <i class="fas fa-users mr-2"></i>Manage Users
+                        </a>
+                        <a class="dropdown-item" href="/admin/settings">
+                            <i class="fas fa-cog mr-2"></i>Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <form action="/admin/signout" method="POST" style="display: inline;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book mr-2"></i>
+                            Manage Books
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Add Book Form -->
+                        <div class="mb-4">
+                            <h5>
+                                <i class="fas fa-plus mr-2"></i>
+                                Add New Book
+                            </h5>
+                            <form action="/admin/books/add" method="POST" class="row">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" name="title" placeholder="Book Title" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" name="author" placeholder="Author" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="text" class="form-control" name="isbn" placeholder="ISBN (optional)">
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control" name="quantity" placeholder="Qty" min="0" max="9999" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Add
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <hr>
+                        
+                        <!-- Books List -->
+                        <% if (books && books.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>ISBN</th>
+                                        <th>Quantity</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% books.forEach(book => { %>
+                                    <tr>
+                                        <td><%= book.id %></td>
+                                        <td>
+                                            <i class="fas fa-book mr-2"></i>
+                                            <%= book.title %>
+                                        </td>
+                                        <td>
+                                            <i class="fas fa-user-edit mr-2"></i>
+                                            <%= book.author %>
+                                        </td>
+                                        <td>
+                                            <%= book.isbn || '-' %>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-<%= book.quantity > 0 ? 'success' : 'secondary' %>">
+                                                <%= book.quantity %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } else { %>
+                        <div class="text-center py-5">
+                            <i class="fas fa-book fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No books found</h5>
+                            <p class="text-muted">Add books using the form above</p>
+                        </div>
+                        <% } %>
+                        
+                        <div class="mt-4">
+                            <a href="/admin/dashboard" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

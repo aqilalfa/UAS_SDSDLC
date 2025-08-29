@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Library Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/home.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/home">📚 Library Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/books">Books</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/profile">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signout">Sign Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container profile pwrapper">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card bwrapper">
+                    <div class="card-header">
+                        <h5>👤 User Profile</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <img src="/images/avatar.jpg" alt="Profile Photo" id="photo" class="rounded-circle" width="100" height="100">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><strong>Full Name:</strong></h6>
+                                <p class="text-muted"><%= user.name %></p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><strong>Email Address:</strong></h6>
+                                <p class="text-muted"><%= user.email %></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h6><strong>Bio:</strong></h6>
+                                <p class="text-muted"><%= user.bio || 'No bio provided yet. Update your profile to add a personal description.' %></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><strong>Member Since:</strong></h6>
+                                <p class="text-muted"><%= ago(user.createdAt) %></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card bwrapper">
+                    <div class="card-header">
+                        <h6>📊 Quick Stats</h6>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <h4 class="text-primary"><%= borrowedBooks.length %></h4>
+                            <small class="text-muted">Total Books Borrowed</small>
+                        </div>
+                        <div class="mb-3">
+                            <h4 class="text-warning"><%= borrowedBooks.filter(b => !b.returnDate).length %></h4>
+                            <small class="text-muted">Currently Borrowed</small>
+                        </div>
+                        <div>
+                            <h4 class="text-success"><%= borrowedBooks.filter(b => b.returnDate).length %></h4>
+                            <small class="text-muted">Books Returned</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card bwrapper">
+                    <div class="card-header">
+                        <h5>📚 Borrowing History</h5>
+                    </div>
+                    <div class="card-body">
+                        <% if (borrowedBooks.length === 0) { %>
+                            <div class="text-center py-5">
+                                <h5 class="text-muted">📖 No borrowing history yet</h5>
+                                <p class="text-muted">Start browsing our <a href="/books" class="text-decoration-none">book collection</a> to borrow your first book!</p>
+                            </div>
+                        <% } else { %>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Book Title</th>
+                                            <th>Author</th>
+                                            <th>Borrowed Date</th>
+                                            <th>Return Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% borrowedBooks.forEach(borrow => { %>
+                                            <tr>
+                                                <td><strong><%= borrow.Book.title %></strong></td>
+                                                <td><%= borrow.Book.author %></td>
+                                                <td><%= ago(borrow.borrowDate) %></td>
+                                                <td><%= borrow.returnDate ? ago(borrow.returnDate) : '-' %></td>
+                                                <td>
+                                                    <% if (borrow.returnDate) { %>
+                                                        <span class="badge bg-success">✅ Returned</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning text-dark">📖 Currently Borrowed</span>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

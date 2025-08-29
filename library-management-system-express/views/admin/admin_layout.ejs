@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Admin Panel' %></title>
+    <link href="/static/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/admin">Admin Panel</a>
+            <div class="navbar-nav ms-auto">
+                <% if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn) { %>
+                    <a class="nav-link" href="/admin">Dashboard</a>
+                    <a class="nav-link" href="/admin/users">Users</a>
+                    <a class="nav-link" href="/admin/books">Books</a>
+                    <a class="nav-link" href="/admin/signout">Sign Out</a>
+                <% } else { %>
+                    <a class="nav-link" href="/admin/signin">Sign In</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <% if (typeof msg !== 'undefined' && msg) { %>
+            <div class="alert alert-success"><%= msg %></div>
+        <% } %>
+        
+        <h1><%= title %></h1>
+        <p>Admin functionality - SQL injection protected implementation.</p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

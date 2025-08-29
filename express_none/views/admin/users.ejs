@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Library Management</title>
+    
+    <!-- Bootstrap 4.0.0 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="/admin/dashboard">
+                📚 Library Admin
+            </a>
+            
+            <div class="navbar-nav ml-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                        👤 <%= admin.username %>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/admin/dashboard">
+                            📊 Dashboard
+                        </a>
+                        <a class="dropdown-item" href="/admin/books">
+                            📚 Manage Books
+                        </a>
+                        <a class="dropdown-item" href="/admin/users/view">
+                            👥 Manage Users
+                        </a>
+                        <a class="dropdown-item" href="/admin/settings">
+                            ⚙️ Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <form action="/admin/signout" method="POST" style="display: inline;">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="dropdown-item">
+                                🚪 Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            👥 Manage Users
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert area for messages -->
+                        <div id="alertArea"></div>
+                        
+                        <% if (users && users.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Joined Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% users.forEach(user => { %>
+                                    <tr id="user-<%= user.id %>">
+                                        <td><%= user.id %></td>
+                                        <td>
+                                            👤 <%= user.username %>
+                                        </td>
+                                        <td>
+                                            ✉️ <%= user.email %>
+                                        </td>
+                                        <td>
+                                            📅 <%= new Date(user.createdAt).toLocaleDateString() %>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteUser(<%= user.id %>, <%- JSON.stringify(user.username) %>)">
+                                                🗑️ Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } else { %>
+                        <div class="text-center py-5">
+                            👥 <h5 class="text-muted">No users found</h5>
+                            <p class="text-muted">Users will appear here once they register</p>
+                        </div>
+                        <% } %>
+                        
+                        <div class="mt-4">
+                            <a href="/admin/dashboard" class="btn btn-secondary">
+                                ← Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    
+    <script>
+        function deleteUser(userId, username) {
+            if (confirm(`Are you sure you want to delete user "${username}"?\n\nThis action cannot be undone and will also delete all their borrow records.`)) {
+                fetch(`/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': '<%= csrfToken %>'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Remove row from table
+                        document.getElementById(`user-${userId}`).remove();
+                        
+                        // Show success message
+                        showAlert('success', data.message);
+                        
+                        // Check if table is empty
+                        const tbody = document.querySelector('tbody');
+                        if (tbody && tbody.children.length === 0) {
+                            location.reload(); // Reload to show "no users" message
+                        }
+                    } else {
+                        showAlert('danger', data.error || 'Failed to delete user');
+                    }
+                })
+                .catch(error => {
+                    showAlert('danger', 'Network error: Unable to delete user');
+                });
+            }
+        }
+        
+        function showAlert(type, message) {
+            const alertArea = document.getElementById('alertArea');
+            alertArea.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span>&times;</span>
+                    </button>
+                </div>
+            `;
+            
+            // Auto dismiss after 5 seconds
+            setTimeout(() => {
+                const alert = alertArea.querySelector('.alert');
+                if (alert) {
+                    $(alert).alert('close');
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
